@@ -1,95 +1,85 @@
 import "./styles/Work.css";
-import WorkImage from "./WorkImage";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import { MdArrowOutward } from "react-icons/md";
 import { portfolioData } from "../data/portfolioData";
 
-gsap.registerPlugin(useGSAP);
+type Project = (typeof portfolioData.projects)[number];
+
+const ProjectLinks = ({ project }: { project: Project }) => (
+  <div className="project-links">
+    {project.demo && (
+      <a href={project.demo} target="_blank" rel="noreferrer" className="project-link">
+        Live Demo <MdArrowOutward />
+      </a>
+    )}
+    {project.link && (
+      <a href={project.link} target="_blank" rel="noreferrer" className="project-link">
+        {project.demo ? "Source Code" : "View Project"} <MdArrowOutward />
+      </a>
+    )}
+  </div>
+);
+
+const TechTags = ({ tech }: { tech: string[] }) => (
+  <div className="project-tags">
+    {tech.map((t) => (
+      <span key={t}>{t}</span>
+    ))}
+  </div>
+);
 
 const Work = () => {
-  useGSAP(() => {
-    let translateX: number = 0;
-
-    function setTranslateX() {
-      const box = document.getElementsByClassName("work-box");
-      if (box.length === 0) return;
-      const workContainer = document.querySelector(".work-container");
-      if (!workContainer) return;
-      const rectLeft = workContainer.getBoundingClientRect().left;
-      const rect = box[0].getBoundingClientRect();
-      const parentWidth = box[0].parentElement!.getBoundingClientRect().width;
-      let padding: number =
-        parseInt(window.getComputedStyle(box[0]).padding) / 2;
-      translateX = rect.width * box.length - (rectLeft + parentWidth) + padding;
-    }
-
-    setTranslateX();
-
-    let timeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: ".work-section",
-        start: "top top",
-        end: `+=${translateX}`, // Use actual scroll width
-        scrub: true,
-        pin: true,
-        id: "work",
-      },
-    });
-
-    timeline.to(".work-flex", {
-      x: -translateX,
-      ease: "none",
-    });
-
-    // Clean up (optional, good practice)
-    return () => {
-      timeline.kill();
-      ScrollTrigger.getById("work")?.kill();
-    };
-  }, []);
+  const featured = portfolioData.projects.filter((p) => p.highlights);
+  const others = portfolioData.projects.filter((p) => !p.highlights);
 
   return (
     <div className="work-section" id="work">
-      <div className="work-container section-container">
+      <div className="work-container">
         <h2>
           My <span>Work</span>
         </h2>
-        <div className="work-flex">
-          {portfolioData.projects.map((project, index) => (
-            <div className="work-box" key={index}>
-              <div className="work-info">
-                <div className="work-title">
-                  <h3>0{index + 1}</h3>
 
+        <div className="featured-grid">
+          {featured.map((project, index) => (
+            <article className="featured-card" key={project.title}>
+              <div className="featured-image">
+                <img src={project.image} alt={project.title} loading="lazy" />
+              </div>
+              <div className="featured-body">
+                <div className="featured-head">
+                  <span className="project-index">0{index + 1}</span>
                   <div>
-                    <h4>{project.title}</h4>
-                    <p>{project.category}</p>
+                    <h3>{project.title}</h3>
+                    <p className="project-category">{project.category}</p>
                   </div>
                 </div>
-                {project.highlights && (
-                  <>
-                    <h4>Verified Highlights</h4>
-                    <ul className="work-highlights">
-                      {project.highlights.map((h) => (
-                        <li key={h}>{h}</li>
-                      ))}
-                    </ul>
-                  </>
-                )}
-                <h4>Tech Stack</h4>
-                <p>{project.tech.join(", ")}</p>
-                {project.demo && (
-                  <a href={project.demo} target="_blank" rel="noreferrer" className="project-link">
-                    Live Demo
-                  </a>
-                )}
-                <a href={project.link} target="_blank" rel="noreferrer" className="project-link">
-                  {project.demo ? "Source Code" : "View Project"}
-                </a>
+                <p className="project-desc">{project.description}</p>
+                <ul className="work-highlights">
+                  {project.highlights!.map((h) => (
+                    <li key={h}>{h}</li>
+                  ))}
+                </ul>
+                <TechTags tech={project.tech} />
+                <ProjectLinks project={project} />
               </div>
-              <WorkImage image={project.image || "/images/placeholder.webp"} alt={project.title} />
-            </div>
+            </article>
+          ))}
+        </div>
+
+        <h3 className="more-title">More projects</h3>
+        <div className="more-grid">
+          {others.map((project) => (
+            <article className="more-card" key={project.title}>
+              <div className="more-image">
+                <img src={project.image || "/images/placeholder.webp"} alt={project.title} loading="lazy" />
+              </div>
+              <div className="more-body">
+                <h4>{project.title}</h4>
+                <p className="project-category">{project.category}</p>
+                <p className="project-desc">{project.description}</p>
+                <TechTags tech={project.tech} />
+                <ProjectLinks project={project} />
+              </div>
+            </article>
           ))}
         </div>
       </div>

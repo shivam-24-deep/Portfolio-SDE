@@ -64,6 +64,20 @@ export const portfolioData = {
       image: "/images/netrax.png"
     },
     {
+      title: "U-NAT",
+      category: "Full-Stack AI Operating System",
+      description: "Multi-workspace AI assistant: chat, coding, research, writing, planning, image generation and document Q&A in one product, on web (Next.js) and a native Flutter mobile client. Live in production at u-nat.me.",
+      highlights: [
+        "Multi-model routing across Gemini, OpenRouter and local Ollama per workspace, with automatic fallback",
+        "Tool-using ReAct reasoning agent, plus PDF Q&A with local embeddings (fastembed) and citations",
+        "Voice mode with Deepgram speech-to-text and ElevenLabs text-to-speech",
+        "FastAPI backend (~55 endpoints), MongoDB with SQLite fallback, Firebase auth; deployed on Vercel and Render",
+      ],
+      tech: ["Next.js", "React", "FastAPI", "Python", "MongoDB", "Flutter", "Firebase", "Gemini API"],
+      demo: "https://www.u-nat.me",
+      image: "/images/unat.png"
+    },
+    {
       title: "Decision Tree Implementation",
       category: "AI / ML Project",
       description: "Decision tree classifier built with scikit-learn on the Iris dataset, with feature-importance analysis.",
@@ -109,7 +123,7 @@ export const portfolioData = {
     description: string;
     highlights?: string[];
     tech: string[];
-    link: string;
+    link?: string;
     demo?: string;
     image: string;
   }>,
