@@ -208,3 +208,18 @@
     height: auto;
   }
 }
+
+.work-highlights {
+  margin: 6px 0 14px;
+  padding-left: 18px;
+  font-weight: 200;
+  color: #adacac;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.work-highlights li {
+  margin-bottom: 4px;
+}
+.work-info .project-link + .project-link {
+  margin-left: 16px;
+}
