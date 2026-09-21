@@ -43,7 +43,23 @@ export const portfolioData = {
   },
   projects: [
     {
+      title: "NetraX",
+      category: "Full-Stack AI / Cybersecurity",
+      description: "Agentic email-threat investigation platform built for Smart India Hackathon 2026 (SIH26106). An orchestrator decides which forensic tools each email needs, then a deterministic, fully explainable risk engine scores it 0-100 with every finding traced to its evidence. Deployed with per-user Google sign-in and Gmail auto-detect.",
+      highlights: [
+        "Email content classifier (LinearSVM, SpamAssassin corpus): F1 0.961, ROC-AUC 0.998 on a held-out test set",
+        "Header forensics: SPF/DKIM/DMARC, display-name spoofing, homoglyph and typosquat domains, Received-chain analysis",
+        "264 automated tests passing: 193 Node (backend), 34 pytest (ML), 37 Vitest (frontend)",
+        "Deployed: React frontend on Vercel, Node API and FastAPI ML service on Render",
+      ],
+      tech: ["React", "TypeScript", "Node.js", "Python", "FastAPI", "scikit-learn", "Supabase", "Tailwind CSS"],
+      link: "https://github.com/shivam-24-deep/NetraX",
+      demo: "https://netra-x-chi.vercel.app",
+      image: "/images/netrax.png"
+    },
+    {
       title: "Decision Tree Implementation",
+      category: "AI / ML Project",
       description: "End-to-end implementation of a supervised learning model. Optimized for classification accuracy and feature importance analysis using standard datasets.",
       tech: ["Python", "Scikit-learn", "Pandas", "NumPy"],
       link: "https://github.com/shivam-24-deep",
@@ -51,6 +67,7 @@ export const portfolioData = {
     },
     {
       title: "CNN Image Classification",
+      category: "AI / ML Project",
       description: "High-performance neural network designed for visual recognition. Implemented custom layers and pooling strategies to achieve 79% accuracy.",
       tech: ["Python", "TensorFlow", "Keras", "NumPy", "Matplotlib"],
       link: "https://github.com/shivam-24-deep/CNN-Image-Classification",
@@ -58,12 +75,22 @@ export const portfolioData = {
     },
     {
       title: "Speech-to-Text Tool",
+      category: "AI / ML Project",
       description: "A real-time transcription utility featuring a multi-engine backend and a responsive GUI.",
       tech: ["Python", "Google Speech API", "Tkinter"],
       link: "https://github.com/shivam-24-deep",
       image: "/images/speech_to_text.png"
     }
-  ],
+  ] as Array<{
+    title: string;
+    category: string;
+    description: string;
+    highlights?: string[];
+    tech: string[];
+    link: string;
+    demo?: string;
+    image: string;
+  }>,
   whatIDo: [
     {
       title: "SOFTWARE ENGINEERING",

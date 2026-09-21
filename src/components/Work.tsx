@@ -64,13 +64,28 @@ const Work = () => {
 
                   <div>
                     <h4>{project.title}</h4>
-                    <p>AI / ML Project</p>
+                    <p>{project.category}</p>
                   </div>
                 </div>
+                {project.highlights && (
+                  <>
+                    <h4>Verified Highlights</h4>
+                    <ul className="work-highlights">
+                      {project.highlights.map((h) => (
+                        <li key={h}>{h}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
                 <h4>Tech Stack</h4>
                 <p>{project.tech.join(", ")}</p>
+                {project.demo && (
+                  <a href={project.demo} target="_blank" rel="noreferrer" className="project-link">
+                    Live Demo
+                  </a>
+                )}
                 <a href={project.link} target="_blank" rel="noreferrer" className="project-link">
-                  View Project
+                  {project.demo ? "Source Code" : "View Project"}
                 </a>
               </div>
               <WorkImage image={project.image || "/images/placeholder.webp"} alt={project.title} />
