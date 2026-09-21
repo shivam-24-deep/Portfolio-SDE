@@ -1,7 +1,7 @@
 export const portfolioData = {
   name: "SHIVAM DEEP",
   title: "SOFTWARE DEVELOPER ENGINEER",
-  summary: "Aspiring Software Development Engineer (SDE) and B.Tech Computer Science student at Quantum University. Passionate about building robust, scalable software and specialized in AI/ML integration. Proven problem-solver with a track record of success in high-pressure hackathons, including a 2nd place finish at IIT Roorkee. Focused on mastering Data Structures, Algorithms, and Cloud Systems to deliver high-impact engineering solutions.",
+  summary: "B.Tech Computer Science student at Quantum University (AI & ML) who ships end-to-end software. Built and deployed NetraX, an agentic email-threat investigation platform: React + Node.js + FastAPI, a trained classifier with F1 0.961, and 264 automated tests. 2nd place at E-Summit 2026, IIT Roorkee. Strong in DSA, cloud (Google Cloud Arcade Legend) and AI/ML integration, and looking for SDE roles.",
   contact: {
     email: "shivammogha73@gmail.com",
     location: "Roorkee, Uttarakhand, India",
@@ -10,6 +10,12 @@ export const portfolioData = {
     leetcode: "https://leetcode.com/shivam-24-deep",
   },
   experience: [
+    {
+      role: "Builder - NetraX (Smart India Hackathon 2026)",
+      company: "SIH26106 · AICTE Cyber Security Cell problem statement",
+      date: "2026",
+      description: "Designed and deployed an agentic email-forensics platform: header forensics (SPF/DKIM/DMARC, spoofing, homoglyph domains), URL analysis, threat-intel and geolocation adapters, and a deterministic 0-100 risk engine. Trained the email content classifier (F1 0.961) and backed it with 264 automated tests.",
+    },
     {
       role: "Hackathon Winner (2nd Place)",
       company: "E-Summit 2026, IIT Roorkee",
@@ -38,8 +44,8 @@ export const portfolioData = {
     }
   ],
   skills: {
-    technical: ["Python", "C++", "SQL", "C", "HTML/CSS", "Data Structures & Algorithms", "TensorFlow", "Scikit-learn"],
-    tools: ["Docker", "Google Cloud Platform", "Microsoft Azure", "Git/GitHub", "MySQL", "REST APIs"],
+    technical: ["Python", "TypeScript", "JavaScript", "C++", "SQL", "C", "React", "Node.js", "FastAPI", "HTML/CSS", "Data Structures & Algorithms", "TensorFlow", "Scikit-learn"],
+    tools: ["Docker", "Google Cloud Platform", "Microsoft Azure", "Supabase", "Vercel", "Render", "Git/GitHub", "MySQL", "REST APIs"],
   },
   projects: [
     {
@@ -60,26 +66,42 @@ export const portfolioData = {
     {
       title: "Decision Tree Implementation",
       category: "AI / ML Project",
-      description: "End-to-end implementation of a supervised learning model. Optimized for classification accuracy and feature importance analysis using standard datasets.",
+      description: "Decision tree classifier built with scikit-learn on the Iris dataset, with feature-importance analysis.",
       tech: ["Python", "Scikit-learn", "Pandas", "NumPy"],
-      link: "https://github.com/shivam-24-deep",
+      link: "https://github.com/shivam-24-deep/decision-tree-implementation",
       image: "/images/decision_tree.png"
     },
     {
       title: "CNN Image Classification",
       category: "AI / ML Project",
-      description: "High-performance neural network designed for visual recognition. Implemented custom layers and pooling strategies to achieve 79% accuracy.",
+      description: "High-performance neural network designed for visual recognition. Implemented custom layers and pooling strategies to reach 79% accuracy on CIFAR-10.",
       tech: ["Python", "TensorFlow", "Keras", "NumPy", "Matplotlib"],
-      link: "https://github.com/shivam-24-deep/CNN-Image-Classification",
+      link: "https://github.com/shivam-24-deep/cnn-image-classification",
       image: "/images/cnn_classification.png"
     },
     {
       title: "Speech-to-Text Tool",
       category: "AI / ML Project",
-      description: "A real-time transcription utility featuring a multi-engine backend and a responsive GUI.",
+      description: "Speech-to-text transcription tool with both a GUI and a CLI, using a multi-engine backend.",
       tech: ["Python", "Google Speech API", "Tkinter"],
-      link: "https://github.com/shivam-24-deep",
+      link: "https://github.com/shivam-24-deep/speech-to-text-tool",
       image: "/images/speech_to_text.png"
+    },
+    {
+      title: "Movie Recommendation System",
+      category: "AI / ML Project",
+      description: "Recommender using collaborative filtering and matrix factorization.",
+      tech: ["Python", "Scikit-learn", "Pandas", "Jupyter"],
+      link: "https://github.com/shivam-24-deep/movie-recommendation-system",
+      image: "/images/movie_recommendation.png"
+    },
+    {
+      title: "Sentiment Analysis (NLP)",
+      category: "AI / ML Project",
+      description: "Text sentiment classifier using TF-IDF vectorization and logistic regression.",
+      tech: ["Python", "Scikit-learn", "TF-IDF", "Jupyter"],
+      link: "https://github.com/shivam-24-deep/sentiment-analysis-nlp",
+      image: "/images/sentiment_analysis.png"
     }
   ] as Array<{
     title: string;
@@ -94,13 +116,13 @@ export const portfolioData = {
   whatIDo: [
     {
       title: "SOFTWARE ENGINEERING",
-      description: "Building reliable and efficient software using modern design patterns and strong DSA fundamentals.",
-      skills: ["C++", "Python", "DSA", "System Design", "SQL"]
+      description: "Building reliable full-stack software with strong DSA fundamentals: typed React frontends, Node/Python APIs, auth, tests and deployment.",
+      skills: ["React", "TypeScript", "Node.js", "FastAPI", "Supabase", "C++", "DSA", "SQL"]
     },
     {
       title: "AI / ML INTEGRATION",
-      description: "Developing intelligent systems that leverage LLMs, RAG, and Computer Vision to solve real-world problems.",
-      skills: ["TensorFlow", "RAG", "Prompt Engineering", "Cloud AI", "NLP"]
+      description: "Training and shipping ML that solves real problems: NLP classifiers, agentic pipelines, RAG and computer vision, with honest evaluation.",
+      skills: ["scikit-learn", "TensorFlow", "NLP", "Agentic AI", "RAG", "YOLO", "Cloud AI"]
     }
   ],
   achievements: [
