@@ -16,13 +16,20 @@ export function rng(seed) {
   return () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
 
+// Phones and tablets get a lighter version of the same scene
+export const lite = matchMedia("(max-width: 760px), (pointer: coarse)").matches;
+
 export const manager = new THREE.LoadingManager();
 const textures = new THREE.TextureLoader(manager);
 const models = new GLTFLoader(manager).setMeshoptDecoder(MeshoptDecoder);
 const base = import.meta.env.BASE_URL;
 
+const files = new Map();
 export function tex(name, repeat = 1, { srgb = false, aniso = 8 } = {}) {
-  const t = textures.load(`${base}textures/${name}.webp`);
+  // Every use of a file shares one image, so it is on the graphics card only once
+  let first = files.get(name);
+  if (!first) { first = { copies: [] }; first.t = textures.load(`${base}textures/${name}.webp`, () => first.copies.forEach((c) => { c.needsUpdate = true; })); files.set(name, first); }
+  const t = first.t.clone(); first.copies.push(t); if (!first.t.image?.complete) t.version = 0;
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   if (Array.isArray(repeat)) t.repeat.set(...repeat); else t.repeat.setScalar(repeat);
   t.anisotropy = aniso;
@@ -36,7 +43,9 @@ export function pbr(name, repeat, props = {}) {
 }
 export async function model(name) {
   const { scene } = await models.loadAsync(`${base}models/${name}.glb`);
-  scene.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } });
+  scene.traverse((o) => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = true;
+    // Real see-through glass makes three.js draw the whole room twice in every frame, only for a small lens
+    if (o.material.transmission > 0) { const m = o.material; o.material = new THREE.MeshStandardMaterial({ name: m.name, color: m.color, roughness: m.roughness, metalness: m.metalness, normalMap: m.normalMap, transparent: true, opacity: 0.3 }); } });
   return scene;
 }
 
@@ -68,8 +77,9 @@ export function tube(points, radius, material, segments = 48) {
 
 export function canvasTexture(w, h, draw, { srgb = true, mip = true } = {}) {
   const c = document.createElement("canvas");
-  c.width = w; c.height = h;
-  const g = c.getContext("2d");
+  const s = lite && w * h > 60000 ? 0.66 : 1;
+  c.width = Math.round(w * s); c.height = Math.round(h * s);
+  const g = c.getContext("2d"); g.scale(c.width / w, c.height / h);
   draw(g, w, h);
   const t = new THREE.CanvasTexture(c);
   if (srgb) t.colorSpace = THREE.SRGBColorSpace;

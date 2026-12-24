@@ -1,7 +1,7 @@
 // The other stops: UPSC Saathi, U-NAT, smaller projects, skills, awards and contact.
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import { V, FACE, rng, pbr, mat, mesh, rbox, worldUV, canvasTexture, pill, smooth, mix, clamp01 } from "./kit.js";
+import { V, lite, FACE, rng, pbr, mat, mesh, rbox, worldUV, canvasTexture, pill, smooth, mix, clamp01 } from "./kit.js";
 import { WORKSPACES, SKILLS, AWARDS } from "./content.js";
 import { ROOM } from "./room.js";
 import { search } from "./search.js";
@@ -78,7 +78,7 @@ export function buildStations({ parts, room, openSearch }) {
 
   /* ================= 3. U-NAT: twelve workspaces leave the monitor; a question finds a model that answers ================= */
   const unat = place(0.36, parts.monitor.position.y + 0.363, -1.86, -0.2);
-  const site = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, color: new THREE.Color(0.95, 0.95, 0.95), map: new THREE.TextureLoader().load(`${import.meta.env.BASE_URL}images/u-nat.webp`) }); site.map.colorSpace = THREE.SRGBColorSpace; site.map.anisotropy = 8;
+  const site = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, color: new THREE.Color(0.95, 0.95, 0.95), map: new THREE.TextureLoader().load(`${import.meta.env.BASE_URL}images/${lite ? "u-nat-small" : "u-nat"}.webp`) }); site.map.colorSpace = THREE.SRGBColorSpace; site.map.anisotropy = 8;
   const sitePlane = new THREE.Mesh(new THREE.PlaneGeometry(0.618, 0.352), site); sitePlane.position.z = 0.0102; unat.add(sitePlane);
   const tiles = WORKSPACES.map((name, i) => { const t = plate(0.136, 0.062, (g, w, h) => { words(g, name, w / 2, h / 2 + 2, name.length > 8 ? 30 : 35, CREAM, 600, "center"); g.fillStyle = GOLDC; g.fillRect(w / 2 - 14, h - 14, 28, 4); }); unat.add(t); things.push({ object: t, label: `U-NAT workspace: ${name}`, set: (k) => { t.userData.lift = k; } }); return t; });
   const chip = (text, w = 0.17) => { const t = plate(w, 0.058, (g, cw, h) => words(g, text, cw / 2, h / 2 + 2, 35, CREAM, 600, "center"), { body: mat(0x121b28, 0.36, 0.45, { emissive: 0x000000 }) }); unat.add(t); t.userData.body = t.children[0].material; return t; };

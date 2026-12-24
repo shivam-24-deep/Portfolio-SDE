@@ -39,6 +39,8 @@ A text change can be needed in three places: `index.html`, `simple.html` and `sr
 
 - With "reduce motion" on, the camera cuts between stops and does not move.
 - Without WebGL or JavaScript, the text of every stop shows as a normal page.
+- Phones get a lighter version (`lite` in `src/kit.js`): baked room light, smaller images, no floor mirror, at most 60 frames a second.
+- `public/resume` holds the resumes without a phone number.
 - A still of the room (`public/images/room*.webp`, with a tiny copy inside `index.html`) shows until the 3D is ready. Take new stills if the first view changes.
 - Rendering pauses when the tab is hidden, and the resolution drops when frames take too long.
 
