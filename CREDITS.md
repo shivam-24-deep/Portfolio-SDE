@@ -1,6 +1,6 @@
 # Credits
 
-Every file in `public/models` and `public/textures` is CC0 (https://creativecommons.org/publicdomain/zero/1.0/) and comes from Poly Haven. The files were made smaller (meshopt geometry, webp images).
+Every file in `public/models` and `public/textures` is CC0 (https://creativecommons.org/publicdomain/zero/1.0/) and comes from Poly Haven. The files were made smaller (simpler and meshopt-compressed geometry, smaller webp images).
 
 ## Models from Poly Haven (CC0)
 
@@ -31,11 +31,11 @@ Room, window with rain and city, desk, laptop, monitor, mug, loose books, vase, 
 
 ## Screenshots
 
-`public/images` holds screenshots of the author's own projects (UPSC Saathi, NetraX, U-NAT).
+`room.webp` and `room-tall.webp` in `public/images` are stills of this 3D room. The other files are screenshots of the author's own projects (UPSC Saathi, NetraX, U-NAT).
 
 ## Font and libraries
 
-- Anek Latin, SIL Open Font License 1.1 (`public/fonts/OFL.txt`)
+- Anek Latin, SIL Open Font License 1.1 (`public/fonts/OFL.txt`). The file holds only the characters that the site uses
 - three.js 0.180.0, MIT
 - GSAP 3.15.1 with ScrollTrigger, GSAP standard "no charge" licence (https://gsap.com/standard-license)
 - Vite 7.3.8, MIT (build tool only)
