@@ -1,65 +1,43 @@
-# My Portfolio Website - Overview 🚀
+# Shivam Deep: portfolio
 
-This repository contains the open-source version of my personal portfolio website.  
-Feel free to explore the code and use it for learning and inspiration.
+Live: https://shivamdeep.netlify.app
 
----
+One 3D room at night. Scrolling moves the camera through it: U-NAT, UPSC Saathi, NetraX, Mogha Security, smaller projects, skills, awards and contact. A [simple page](https://shivamdeep.netlify.app/simple.html) has the same content without 3D.
 
-## ⚠️ Usage Notice
+![The room: a desk by a rainy window at night](public/share.jpg)
 
-This project is shared for learning purposes only.
+## Run it
 
-Please do NOT:
-- Clone or replicate the full website or design
-- Repost it with minor content changes
-- Use this project for commercial/client work
-- Create tutorials or content using this exact project
+Needs Node 22.12 or newer.
 
-If you use parts of the code, you must provide proper credit linking back to the original repository.
+```bash
+npm install
+npm run dev      # development server
+npm run build    # production files in dist/
+npm run preview  # serve dist/
+```
 
-Build your own version — don’t just copy.
+A push to `main` updates the live site through Netlify.
 
-— Moncy Yohannan
+## Where things are
 
----
+| File | What it does |
+|---|---|
+| `index.html` | Text of every stop, styles, search dialog |
+| `simple.html` | The page without 3D |
+| `src/content.js` | Project facts for the search, skills, awards |
+| `src/main.js` | Renderer, camera path, scroll, hover |
+| `src/room.js`, `src/window.js`, `src/door.js` | The room, the rain and city, Mogha Security |
+| `src/space.js` | The hall behind the laptop screen (NetraX) |
+| `src/stations.js` | U-NAT, UPSC Saathi, smaller projects, skills, awards, contact |
+| `src/search.js` | BM25 search over the project facts |
 
-## 🛠️ Instructions
+A text change can be needed in three places: `index.html`, `simple.html` and `src/content.js`.
 
-I have modified the GSAP Club plugins using trial versions.  
-⚠️ Note: Trial plugins cannot be used for production or hosting.
+## Good to know
 
-For official GSAP Club plugins, refer here:  
-https://gsap.com/docs/v3/Installation/
+- With "reduce motion" on, the camera cuts between stops and does not move.
+- Without WebGL or JavaScript, the text of every stop shows as a normal page.
+- Rendering pauses when the tab is hidden, and the resolution drops when frames take too long.
 
----
-
-## ⚙️ Tech Stack
-
-React • TypeScript • GSAP • Three.js • WebGL • HTML • CSS • JavaScript
-
----
-
-## 🎨 Assets Usage
-
-Some 3D assets included in this repository are free to use for learning purposes.
-
-However:
-
-- The original 3D avatar used on my live portfolio is NOT included in this repository
-- That avatar is a custom asset created over ~1 month
-- It is not open source and not available for reuse
-
-Any usage, extraction, or redistribution of that avatar from my live website is strictly prohibited.
-
----
-
-![Protfolio-Preview](https://github.com/user-attachments/assets/3c4557e7-6392-4928-b8a9-7b2476ef4edd)
-
----
-
-## 📄 License
-
-This project is licensed under the Personal Portfolio License (PPL) v1.0.
-
-See the LICENSE file for full details
-
+3D models and textures are CC0 from Poly Haven. The full list is in [CREDITS.md](CREDITS.md).
