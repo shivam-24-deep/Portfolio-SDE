@@ -357,10 +357,17 @@ async function start() {
   // Compile everything before the first visible frame, so the scroll never stutters on a new material
   aim(0); space.update(0.5, time, 0.016, spaceCam);
   await Promise.all([renderer.compileAsync(scene, camera), renderer.compileAsync(space.scene, spaceCam)]);
-  // Draw one frame of every part of the journey, so all textures and materials are on the graphics card before it starts
-  for (const g of [11, 17, 27, 32, 38, 47, 53.6, 59, 64, 70, 74, 77, 84, 88, 95, 109, 121, 0]) { state.p = g / END; draw(0.016); }
+  aim(0); draw(0.016);
   last = performance.now();
   body.classList.replace("loading", "ready");
   renderer.setAnimationLoop(loop);
+  // Then draw every part of the journey once, one part per frame, so its textures are on the graphics card before the
+  // visitor gets there. The real view is drawn again in the same frame, so none of this shows.
+  const ahead = [11, 17, 27, 32, 38, 47, 53.6, 59, 64, 70, 74, 77, 84, 88, 95, 109, 121];
+  const prepare = () => {
+    const real = state.p; state.p = ahead.shift() / END; draw(0.001); state.p = real; draw(0.001);
+    if (ahead.length) requestAnimationFrame(prepare);
+  };
+  requestAnimationFrame(prepare);
   if (import.meta.env.DEV) window.__lab = { mirror, bloom, composer, state, renderer, scene, camera, spaceCam, space, parts, lights, THREE, view, room, alert, get dpr() { return dpr; }, hold: false, END, jump(g) { this.hold = true; state.p = g / END; captions(state.p); } };
 }
