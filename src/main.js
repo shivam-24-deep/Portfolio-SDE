@@ -30,7 +30,7 @@ const clock = (g) => { for (let i = 1; i < CLOCK.length; i++) { const [a, x] = C
 const stepOf = (p) => { for (let i = 1; i < CLOCK.length; i++) { const [a, x] = CLOCK[i - 1], [b, y] = CLOCK[i]; if (p <= y) return a + ((p - x) / (y - x)) * (b - a); } return END; };
 const state = { p: 0 };
 
-start().catch((e) => { console.error(e); body.classList.add("no3d"); });
+start().catch((e) => { console.error(e); body.classList.remove("loading"); body.classList.add("no3d"); });
 
 async function start() {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: lite, powerPreference: "high-performance", stencil: false });
@@ -40,7 +40,7 @@ async function start() {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.28;
   renderer.info.autoReset = false;
-  body.classList.add("loading");
+
   manager.onProgress = (url, done, total) => { $("#load i").style.scale = `${done / Math.max(total, 36)} 1`; };
   await document.fonts.load('600 40px "Anek Latin"').catch(() => {});
 
@@ -64,6 +64,7 @@ async function start() {
       }`,
   });
 
+  const loaded = new Promise((done) => { manager.onLoad = done; });
   const made = await buildRoom({ lite, portal });
   const { room, tick, lights, parts } = made;
   scene.add(room);
@@ -78,6 +79,8 @@ async function start() {
   const cube = new THREE.CubeCamera(0.05, 30, probe);
   cube.position.set(-0.1, 1.35, -0.4);
   const pmrem = new THREE.PMREMGenerator(renderer);
+  // Wait for the textures too, so nothing changes look after the still is replaced (but never for long)
+  await Promise.race([loaded, new Promise((r) => setTimeout(r, 4000))]);
   renderer.shadowMap.needsUpdate = true;
   cube.update(renderer, scene);
   scene.environment = pmrem.fromCubemap(probe.texture).texture;
@@ -354,10 +357,17 @@ async function start() {
   // Compile everything before the first visible frame, so the scroll never stutters on a new material
   aim(0); space.update(0.5, time, 0.016, spaceCam);
   await Promise.all([renderer.compileAsync(scene, camera), renderer.compileAsync(space.scene, spaceCam)]);
-  // Draw one frame of every part of the journey, so all textures and materials are on the graphics card before it starts
-  for (const g of [11, 17, 27, 32, 38, 47, 53.6, 59, 64, 70, 74, 77, 84, 88, 95, 109, 121, 0]) { state.p = g / END; draw(0.016); }
+  aim(0); draw(0.016);
   last = performance.now();
   body.classList.replace("loading", "ready");
   renderer.setAnimationLoop(loop);
+  // Then draw every part of the journey once, one part per frame, so its textures are on the graphics card before the
+  // visitor gets there. The real view is drawn again in the same frame, so none of this shows.
+  const ahead = [11, 17, 27, 32, 38, 47, 53.6, 59, 64, 70, 74, 77, 84, 88, 95, 109, 121];
+  const prepare = () => {
+    const real = state.p; state.p = ahead.shift() / END; draw(0.001); state.p = real; draw(0.001);
+    if (ahead.length) requestAnimationFrame(prepare);
+  };
+  requestAnimationFrame(prepare);
   if (import.meta.env.DEV) window.__lab = { mirror, bloom, composer, state, renderer, scene, camera, spaceCam, space, parts, lights, THREE, view, room, alert, get dpr() { return dpr; }, hold: false, END, jump(g) { this.hold = true; state.p = g / END; captions(state.p); } };
 }
