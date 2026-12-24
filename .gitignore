@@ -10,5 +10,6 @@ dist
 .idea
 .vscode/*
 
-# Resumes hold private contact details
+# Only the resumes without a phone number may be public
 *.pdf
+!public/resume/*.pdf

@@ -6,8 +6,9 @@ import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
-import { V, clamp01, smooth, mix, manager } from "./kit.js";
+import { V, clamp01, smooth, mix, manager, lite } from "./kit.js";
 import { track } from "./track.js";
+import { bakedRoom } from "./env.js";
 import { buildRoom, LAPTOP } from "./room.js";
 import { buildSpace, SCALE } from "./space.js";
 import { buildAlert } from "./door.js";
@@ -20,7 +21,6 @@ gsap.registerPlugin(ScrollTrigger);
 const $ = (q) => document.querySelector(q);
 const canvas = $("#lab"), body = document.body;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-const lite = matchMedia("(max-width: 760px), (pointer: coarse)").matches;
 // The journey is measured in steps. Each stop: where its text shows [from, to], and the step where it looks best.
 const END = 124;
 const STOPS = [{ at: 0, from: -1, to: 4.2 }, { at: 17, from: 9.5, to: 19.6 }, { at: 32, from: 24.2, to: 34.5 }, { at: 53.6, from: 41.6, to: 56.8 }, { at: 77, from: 67, to: 79.4 }, { at: 87.5, from: 82, to: 90 }, { at: 98, from: 93.5, to: 100.5 }, { at: 109, from: 105, to: 112 }, { at: 124, from: 117, to: 125 }];
@@ -51,7 +51,9 @@ async function start() {
   const spaceCam = new THREE.PerspectiveCamera(40, 1, 0.05, 120);
 
   // The laptop screen is a window: it shows the space scene from the matching camera angle
-  const portalTarget = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: lite ? 0 : 4 });
+  const portalTarget = new THREE.WebGLRenderTarget(4, 4, lite ? { colorSpace: THREE.SRGBColorSpace } : { type: THREE.HalfFloatType, samples: 4 });
+  // On phones this target takes finished screen colours, so the space needs one set of shaders instead of two
+  if (lite) portalTarget.isXRRenderTarget = true;
   const portal = new THREE.ShaderMaterial({
     uniforms: { tSpace: { value: portalTarget.texture }, uRes: { value: new THREE.Vector2(1, 1) }, uHover: { value: 0 } },
     vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }",
@@ -59,8 +61,7 @@ async function start() {
       uniform sampler2D tSpace; uniform vec2 uRes; uniform float uHover; varying vec2 vUv;
       void main() {
         gl_FragColor = vec4(texture2D(tSpace, gl_FragCoord.xy / uRes).rgb * (1. + uHover * .5), 1.);
-        #include <tonemapping_fragment>
-        #include <colorspace_fragment>
+${lite ? "" : "#include <tonemapping_fragment>\n#include <colorspace_fragment>"}
       }`,
   });
 
@@ -75,18 +76,22 @@ async function start() {
   room.updateMatrixWorld(true);
 
   /* ---------- Reflections ---------- */
-  const probe = new THREE.WebGLCubeRenderTarget(lite ? 128 : 256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
-  const cube = new THREE.CubeCamera(0.05, 30, probe);
-  cube.position.set(-0.1, 1.35, -0.4);
   const pmrem = new THREE.PMREMGenerator(renderer);
   // Wait for the textures too, so nothing changes look after the still is replaced (but never for long)
   await Promise.race([loaded, new Promise((r) => setTimeout(r, 4000))]);
   renderer.shadowMap.needsUpdate = true;
-  cube.update(renderer, scene);
-  scene.environment = pmrem.fromCubemap(probe.texture).texture;
+  let probe = null;
+  const baked = lite ? await bakedRoom(renderer).catch(() => null) : null;
+  if (!baked) {
+    probe = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
+    const cube = new THREE.CubeCamera(0.05, 30, probe);
+    cube.position.set(-0.1, 1.35, -0.4);
+    cube.update(renderer, scene);
+  }
+  scene.environment = pmrem.fromCubemap(baked ?? probe.texture).texture;
   scene.environmentIntensity = 0.9;
   space.setEnvironment(pmrem);
-  pmrem.dispose(); probe.dispose();
+  pmrem.dispose(); probe?.dispose(); baked?.dispose();
   const mirror = lite ? null : mirrorFloor(parts.floorMat, 0, 0.5);
 
   /* ---------- Post ---------- */
@@ -152,7 +157,7 @@ async function start() {
   const label = $("#label");
   let hot = null;
   addEventListener("pointermove", (e) => {
-    mouse.x = (e.clientX / innerWidth) * 2 - 1; mouse.y = (e.clientY / innerHeight) * 2 - 1; mouse.on = e.pointerType !== "touch";
+    mouse.x = (e.clientX / innerWidth) * 2 - 1; mouse.y = (e.clientY / H) * 2 - 1; mouse.on = e.pointerType !== "touch";
     if (drag.on) {
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; drag.moved += Math.abs(dx) + Math.abs(dy);
       drag.yaw = THREE.MathUtils.clamp(drag.yaw + dx * 0.0016, -0.42, 0.42); drag.pitch = THREE.MathUtils.clamp(drag.pitch + dy * 0.0013, -0.2, 0.2);
@@ -164,7 +169,7 @@ async function start() {
   document.documentElement.addEventListener("pointerleave", () => { mouse.on = false; });
   canvas.addEventListener("click", (e) => {
     if (drag.moved > 6) return;
-    pick((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1);
+    pick((e.clientX / innerWidth) * 2 - 1, (e.clientY / H) * 2 - 1);
     if (hot?.go != null) go(hot.go); else if (hot?.click) hot.click();
   });
   const seen = (o) => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
@@ -186,10 +191,10 @@ async function start() {
   const vals = [], pos = V(), look = V(), up = V(), right = V(), local = V(), corner = V(), q = new THREE.Quaternion(), eul = new THREE.Euler(0, 0, 0, "YXZ");
   let time = 0, last = 0, dpr = 1, W = 1, H = 1, lastShadow = "";
   const fit = { scale: 1, shift: 0 }, clear = [], caps = [...document.querySelectorAll(".cap")];
-  const maxDpr = Math.min(devicePixelRatio || 1, lite ? 1.75 : 1.6);
+  const maxDpr = Math.min(devicePixelRatio || 1, lite ? 1.5 : 1.6);
 
   function resize() {
-    W = innerWidth; H = innerHeight;
+    W = innerWidth; H = canvas.clientHeight;
     renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
     camera.aspect = spaceCam.aspect = W / H;
     // On phones the scene is fitted into the space above each text
@@ -295,22 +300,28 @@ async function start() {
   const overText = () => textHover;
 
   // Lower the pixel count when frames take too long; never while the tab is hidden
-  let slow = 0, frames = -90;
-  function govern(dt) {
-    if (dt > 0.2 || window.__lab?.hold) return;
-    frames++; slow += dt;
+  let slow = 0, frames = -40, still = 0, wasAt = 0;
+  function govern(dt, moving) {
+    if (window.__lab?.hold) return;
+    frames++; slow += Math.min(dt, 0.3);
     if (frames < 1) { slow = 0; return; }
-    if (frames < 45) return;
-    const ms = (slow / frames) * 1000; frames = slow = 0;
-    const floor = lite ? 1 : 0.9;
-    if (ms > 20 && dpr > floor) { dpr = Math.max(floor, dpr * 0.82); resize(); }
+    if (frames < 24) return;
+    const ms = (slow / frames) * 1000, goal = moving || !lite ? 21 : 40; frames = slow = 0;
+    const floor = lite ? 0.75 : 0.9;
+    if (ms > goal && dpr > floor) { dpr = Math.max(floor, dpr * THREE.MathUtils.clamp(Math.sqrt(goal / ms), 0.65, 0.85)); resize(); }
   }
 
   function loop(now) {
     if (document.hidden) return;
+    if (lite) {
+      // Phones: at most 60 frames a second, and 30 while nothing but the rain moves
+      still = Math.abs(state.p - wasAt) > 1e-6 || drag.on ? 0 : still + 1;
+      if (now - last < (still > 20 ? 30 : 13)) return;
+    }
+    const moving = still < 20; if (!still) wasAt = state.p;
     const dt = Math.min(0.1, Math.max(0.001, (now - last) / 1000)); const raw = (now - last) / 1000; last = now;
     if (!reduced.matches) time += dt;
-    draw(dt); govern(raw);
+    draw(dt); govern(raw, moving);
   }
   document.addEventListener("visibilitychange", () => { if (document.hidden) { renderer.setAnimationLoop(null); sound.pause(true); } else { last = performance.now(); renderer.setAnimationLoop(loop); sound.pause(false); } });
 
@@ -352,22 +363,27 @@ async function start() {
   const sound = rainSound($("#sound"));
 
   dpr = maxDpr; resize(); captions(0);
-  addEventListener("resize", () => { resize(); ScrollTrigger.refresh(); });
+  addEventListener("resize", () => {
+    // The address bar of a phone changes only the height, again and again during a scroll. The canvas already covers both sizes.
+    if (lite && innerWidth === W && Math.abs(canvas.clientHeight - H) < 2) return;
+    resize(); ScrollTrigger.refresh();
+  });
   if (reduced.matches) time = 40;
   // Compile everything before the first visible frame, so the scroll never stutters on a new material
   aim(0); space.update(0.5, time, 0.016, spaceCam);
   await Promise.all([renderer.compileAsync(scene, camera), renderer.compileAsync(space.scene, spaceCam)]);
   aim(0); draw(0.016);
+  // Draw every part of the journey once, so its textures are on the graphics card before the visitor gets there.
+  // Phones do this behind the still. Faster computers do it after the first view: the real view is drawn again in
+  // the same frame, so none of it shows.
+  const ahead = [11, 17, 27, 32, 38, 47, 53.6, 59, 64, 70, 74, 77, 84, 88, 95, 109, 121];
+  const prepare = () => { const real = state.p; state.p = ahead.shift() / END; draw(0.001); state.p = real; draw(0.001); };
+  const pause = () => new Promise((done) => setTimeout(done));
+  if (lite) for (const until = performance.now() + 5000; ahead.length && performance.now() < until;) { prepare(); await pause(); }
   last = performance.now();
   body.classList.replace("loading", "ready");
   renderer.setAnimationLoop(loop);
-  // Then draw every part of the journey once, one part per frame, so its textures are on the graphics card before the
-  // visitor gets there. The real view is drawn again in the same frame, so none of this shows.
-  const ahead = [11, 17, 27, 32, 38, 47, 53.6, 59, 64, 70, 74, 77, 84, 88, 95, 109, 121];
-  const prepare = () => {
-    const real = state.p; state.p = ahead.shift() / END; draw(0.001); state.p = real; draw(0.001);
-    if (ahead.length) requestAnimationFrame(prepare);
-  };
-  requestAnimationFrame(prepare);
-  if (import.meta.env.DEV) window.__lab = { mirror, bloom, composer, state, renderer, scene, camera, spaceCam, space, parts, lights, THREE, view, room, alert, get dpr() { return dpr; }, hold: false, END, jump(g) { this.hold = true; state.p = g / END; captions(state.p); } };
+  const rest = () => { if (ahead.length) { prepare(); requestAnimationFrame(rest); } };
+  requestAnimationFrame(rest);
+  if (import.meta.env.DEV) window.__lab = { draw, mirror, bloom, composer, state, renderer, scene, camera, spaceCam, space, parts, lights, THREE, view, room, alert, get dpr() { return dpr; }, hold: false, END, jump(g) { this.hold = true; state.p = g / END; captions(state.p); } };
 }

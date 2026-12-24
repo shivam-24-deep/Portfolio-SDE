@@ -235,7 +235,7 @@ export async function buildSpace({ lite }) {
       scene.environment = pmrem.fromScene(env, 0.03).texture; scene.environmentIntensity = 0.75;
     },
     setSize(w, h) { portrait = w / h < 0.8; mirror?.setSize(w, h); },
-    mirror(renderer, cam) { renderer.shadowMap.needsUpdate = true; mirror?.render(renderer, scene, cam, floor); },
+    mirror(renderer, cam) { if (!mirror) return; renderer.shadowMap.needsUpdate = true; mirror.render(renderer, scene, cam, floor); },
     path(tall) {
       return tall
         ? [[0.33, [0.1, 0.45, -2.2], [0, 0.35, -9], 58], [0.43, [0, 0.4, -2.3], [0, 0.2, -9], 56], [0.49, [0, 0.35, -2.1], [0, -0.22, -9], 56], [0.6, [0, 0.35, -2.2], [0, -0.22, -9], 56]]
