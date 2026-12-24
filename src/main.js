@@ -300,9 +300,11 @@ ${lite ? "" : "#include <tonemapping_fragment>\n#include <colorspace_fragment>"}
   const overText = () => textHover;
 
   // Lower the pixel count when frames take too long; never while the tab is hidden
-  let slow = 0, frames = -40, still = 0, wasAt = 0;
+  let slow = 0, frames = -40, still = 0, wasAt = 0, was = true;
   function govern(dt, moving) {
     if (window.__lab?.hold) return;
+    // Resting and moving have different frame rates, so they are never measured together
+    if (moving !== was) { was = moving; frames = Math.min(frames, 0); slow = 0; return; }
     frames++; slow += Math.min(dt, 0.3);
     if (frames < 1) { slow = 0; return; }
     if (frames < 24) return;
