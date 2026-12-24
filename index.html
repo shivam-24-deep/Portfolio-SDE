@@ -1,18 +1,218 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <!-- <link rel="icon" type="image/svg+xml" href="/" /> -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Shivam Deep | Full-Stack &amp; AI/ML Engineer</title>
-    <meta name="description" content="Shivam Deep, B.Tech CSE (AI &amp; ML) student and aspiring SDE. Built NetraX, an agentic email-threat detection platform. 2nd place, E-Summit 2026 IIT Roorkee." />
-    <meta property="og:title" content="Shivam Deep | Full-Stack &amp; AI/ML Engineer" />
-    <meta property="og:description" content="Full-stack and AI/ML projects, including NetraX, an agentic email-forensics platform with a trained classifier (F1 0.961)." />
-    <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#0a0e12" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shivam Deep | Full-stack and AI developer</title>
+<meta name="description" content="Shivam Deep builds full-stack and AI apps, and the hardware that talks to them. B.Tech CSE student, looking for SDE and AI/ML internships.">
+<link rel="canonical" href="https://shivamdeep.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shivamdeep.netlify.app/">
+<meta property="og:title" content="Shivam Deep | Full-stack and AI developer">
+<meta property="og:description" content="Shivam Deep builds full-stack and AI apps, and the hardware that talks to them. B.Tech CSE student, looking for SDE and AI/ML internships.">
+<meta property="og:image" content="https://shivamdeep.netlify.app/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shivam Deep: a desk by a rainy window at night, with a lamp, a laptop and a monitor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070b12">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Anek Latin"; src: url("/fonts/anek-latin.woff2") format("woff2"); font-weight: 400 800; font-stretch: 75% 125%; font-display: swap; }
+:root { --night: #070b12; --ink: #f6efe2; --soft: #c9d0da; --gold: #f7b32b; color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--night); }
+body { background: var(--night); color: var(--ink); font: 400 1.125rem/1.5 "Anek Latin", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+#track { height: 2600vh; }
+#lab { position: fixed; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.4s ease; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.ready #lab { opacity: 1; }
+.shade { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(120% 95% at 50% 46%, transparent 58%, rgb(3 5 9 / .62) 100%); }
+.cut-black { position: fixed; inset: 0; background: #04060a; opacity: 0; pointer-events: none; transition: opacity .24s linear; }
+.cut .cut-black { opacity: 1; }
+
+.cap { position: fixed; left: clamp(20px, 5vw, 76px); bottom: clamp(28px, 7vh, 72px); max-width: 27rem; opacity: 0; translate: 0 14px; pointer-events: none; transition: opacity .55s ease, translate .55s ease; text-shadow: 0 1px 2px rgb(3 6 11 / .9), 0 0 22px rgb(3 6 11 / .85); }
+.cap::before { content: ""; position: absolute; z-index: -1; inset: -130px -190px -140px -170px; background: radial-gradient(closest-side, rgb(4 7 13 / .82), rgb(4 7 13 / .55) 55%, transparent); pointer-events: none; }
+.cap.on { opacity: 1; translate: 0 0; }
+.cap.on > * { pointer-events: auto; }
+h1, h2 { font-weight: 700; font-stretch: 88%; line-height: .94; letter-spacing: -.022em; text-wrap: balance; }
+h1 { font-size: clamp(3.4rem, 7.4vw, 6.4rem); }
+h2 { font-size: clamp(2.7rem, 5vw, 4.3rem); }
+.cap p { margin-top: .8rem; color: var(--ink); text-wrap: pretty; }
+.cap .fact { color: var(--gold); font-weight: 600; }
+.cap .cue { display: flex; align-items: center; gap: .7rem; margin-top: 1.5rem; font-weight: 600; color: var(--gold); }
+.cue i { position: relative; width: 22px; height: 34px; border: 2px solid currentColor; border-radius: 12px; }
+.cue i::after { content: ""; position: absolute; left: 50%; top: 6px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: currentColor; animation: cue 1.9s ease-in-out infinite; }
+@keyframes cue { 0%, 20% { translate: 0 0; opacity: 1; } 70%, 100% { translate: 0 11px; opacity: 0; } }
+.links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.35rem; }
+.links a { display: inline-flex; align-items: center; min-height: 46px; padding: .3rem 1.25rem; border-radius: 8px; font-weight: 600; text-decoration: none; text-shadow: none; }
+.links .main { background: var(--gold); color: #1a1204; }
+.links .main:hover { background: #ffc757; }
+.links .plain { background: rgb(9 15 24 / .78); box-shadow: inset 0 0 0 1.5px rgb(246 239 226 / .55); }
+.links .plain:hover { box-shadow: inset 0 0 0 1.5px var(--gold); color: var(--gold); }
+.private { display: inline-block; margin-top: 1.2rem; padding: .35rem .9rem; border-radius: 8px; background: rgb(9 15 24 / .78); box-shadow: inset 0 0 0 1.5px rgb(246 239 226 / .35); font-weight: 600; color: var(--soft); }
+
+header { position: fixed; top: 0; left: 0; right: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: max(14px, env(safe-area-inset-top)) clamp(14px, 3vw, 40px) 0 clamp(20px, 5vw, 76px); pointer-events: none; }
+header > * { pointer-events: auto; }
+#skip { padding: .55rem 0; font-weight: 600; text-underline-offset: .3em; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-shadow: 0 0 14px #03060b, 0 1px 3px #03060b; }
+#skip:hover { color: var(--gold); }
+.tools { display: flex; gap: 8px; }
+.tool { display: inline-grid; place-items: center; min-height: 44px; min-width: 44px; padding: .3rem .95rem; border: 0; border-radius: 8px; font: 600 1.0625rem/1 "Anek Latin", system-ui, sans-serif; color: var(--ink); background: rgb(9 15 24 / .72); text-decoration: none; cursor: pointer; }
+.tool:hover, .tool[aria-pressed="true"] { color: var(--gold); }
+#sound { padding: 0; } #sound .wave, #sound[aria-pressed="true"] .cross { display: none; } #sound[aria-pressed="true"] .wave { display: inline; }
+#search { width: min(40rem, calc(100vw - 32px)); max-height: min(42rem, calc(100dvh - 48px)); margin: auto; padding: 1.4rem; border: 0; border-radius: 12px; background: #0e1622; color: var(--ink); box-shadow: 0 0 0 1px rgb(246 239 226 / .16), 0 30px 80px rgb(0 0 0 / .6); overflow: auto; }
+#search::backdrop { background: rgb(3 5 9 / .62); }
+#search .row { display: flex; justify-content: space-between; align-items: center; } #search label { font-size: 1.6rem; font-weight: 700; font-stretch: 88%; }
+#search button { font: 600 1.0625rem/1.3 "Anek Latin", system-ui, sans-serif; color: var(--ink); background: none; border: 0; cursor: pointer; }
+#close-search { min-height: 44px; padding: 0 .4rem; } #close-search:hover, .try button:hover { color: var(--gold); }
+#q { width: 100%; margin-top: .7rem; padding: .75rem .9rem; border: 1.5px solid #5d6f86; border-radius: 8px; background: #070b12; color: var(--ink); font: 500 1.125rem/1.3 "Anek Latin", system-ui, sans-serif; } #q::placeholder { color: #a9b5c4; }
+.try { margin-top: .5rem; color: var(--soft); } #search .try button { min-height: 40px; padding: 0 .45rem; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--gold); }
+#count { margin-top: .5rem; color: var(--soft); min-height: 1.5em; } #results { list-style: none; padding: 0; }
+#results button { display: block; width: 100%; padding: .85rem .2rem; border-top: 1px solid rgb(246 239 226 / .15); text-align: left; } #results button:hover strong { color: var(--gold); }
+#results strong { display: block; font-size: 1.25rem; } #results span { display: block; margin-top: .2rem; color: var(--soft); font-weight: 400; } #results mark { background: var(--gold); color: #1a1204; border-radius: 3px; padding: 0 .12em; }
+.cap .note { color: var(--soft); font-size: 1rem; } .cap .fact a { text-underline-offset: .25em; }
+.list { margin-top: .7rem; padding: 0; list-style: none; } .list a { display: inline-block; padding: .32rem 0; font-weight: 600; text-underline-offset: .28em; text-decoration-color: var(--gold); } .list a:hover { color: var(--gold); }
+#dots { position: fixed; right: clamp(8px, 1.6vw, 24px); top: 50%; translate: 0 -50%; z-index: 3; display: grid; }
+#dots a { position: relative; display: grid; place-items: center; width: 44px; height: 38px; text-decoration: none; }
+#dots a::before { content: ""; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--ink); background: rgb(5 8 13 / .5); transition: scale .25s, background .25s, border-color .25s; }
+#dots a[aria-current]::before { background: var(--gold); border-color: var(--gold); scale: 1.3; }
+#dots span { position: absolute; right: 44px; white-space: nowrap; padding: .2rem .7rem; border-radius: 6px; background: rgb(5 8 13 / .85); font-weight: 600; font-size: 1rem; opacity: 0; pointer-events: none; transition: opacity .2s; }
+#dots a:hover span, #dots a:focus-visible span { opacity: 1; }
+#label { position: fixed; left: 0; top: 0; z-index: 2; padding: .2rem .7rem; border-radius: 6px; background: rgb(5 8 13 / .86); font-weight: 600; font-size: 1rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .18s; }
+#label.on { opacity: 1; }
+
+#load { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; height: 4px; visibility: hidden; }
+.loading #load { visibility: visible; }
+#load i { display: block; height: 100%; background: var(--gold); transform-origin: 0 0; scale: 0 1; transition: scale .3s; }
+#load span { position: absolute; right: clamp(16px, 3vw, 40px); bottom: 14px; font-weight: 600; font-size: 1rem; color: var(--soft); }
+
+/* No WebGL: the captions become an ordinary page */
+.no3d #track, .no3d #lab, .no3d #dots, .no3d #sound, .no3d #open-search, .no3d .tool, .no3d #load, .no3d .cue, .no3d .shade { display: none; }
+.no3d .cap { position: relative; inset: auto; left: auto; bottom: auto; opacity: 1; translate: 0 0; padding: 7rem clamp(20px, 5vw, 76px) 2rem; max-width: 44rem; }
+.no3d .cap::before { display: none; } .no3d .cap > * { pointer-events: auto; }
+
+@media (max-width: 760px) {
+  .cap { right: 20px; bottom: max(26px, env(safe-area-inset-bottom)); max-width: none; font-size: 1.0625rem; line-height: 1.42; }
+  .cap::before { inset: -70px -40px -60px; background: linear-gradient(transparent, rgb(4 7 13 / .8) 26%, rgb(4 7 13 / .9)); }
+  .cap > * { max-width: calc(100% - 26px); }
+  #load span { bottom: auto; top: -64vh; right: 20px; }
+  #dots { right: 0; top: 38%; } #dots a { height: 32px; } #label, .tool.wide { display: none; }
+  .cap p { margin-top: .5rem; } .cap .note { font-size: .9375rem; line-height: 1.35; } .links { margin-top: .85rem; } .cap .cue { margin-top: .9rem; } .private { margin-top: .8rem; } .list a { padding: .18rem 0; }
+}
+@media (max-height: 520px) { .cap { max-width: 20rem; font-size: 1rem; } #dots { top: 56%; } #dots a { height: 32px; } .list a { padding: .1rem 0; } h1 { font-size: 2.6rem; } h2 { font-size: 2.1rem; } .cap { bottom: 16px; } .cap p { margin-top: .4rem; line-height: 1.35; } .cap .cue, .links, .private { margin-top: .6rem; } }
+@media (prefers-reduced-motion: reduce) { #lab, .cap, #dots a::before { transition: none; } .cue i::after { animation: none; } }
+</style>
+<noscript><style>
+#track, #lab, #dots, #sound, #open-search, .tool, #load, .cue, .shade { display: none; }
+.cap { position: relative; inset: auto; left: auto; bottom: auto; opacity: 1; translate: 0 0; padding: 7rem clamp(20px, 5vw, 76px) 2rem; max-width: 44rem; }
+.cap::before { display: none; } .cap > * { pointer-events: auto; }
+</style></noscript>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Shivam Deep", "url": "https://shivamdeep.netlify.app/", "image": "https://shivamdeep.netlify.app/share.jpg", "email": "mailto:shivammogha73@gmail.com", "affiliation": {"@type": "CollegeOrUniversity", "name": "Quantum University"}, "sameAs": ["https://github.com/shivam-24-deep", "https://www.linkedin.com/in/shivam-deep-2499102aa"]}</script>
+</head>
+<body>
+<header>
+  <a id="skip" href="simple.html">Skip to simple view</a>
+  <div class="tools">
+    <a class="tool wide" href="#t9" data-go="8">Contact</a>
+    <button class="tool" id="open-search" type="button">Search</button>
+    <button class="tool" id="sound" type="button" aria-pressed="false" aria-label="Rain sound"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="wave" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.700 7.700 0 0 1 0 11"/><path class="cross" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
+  </div>
+</header>
+<canvas id="lab" aria-hidden="true"></canvas>
+<div class="shade"></div>
+<main>
+  <section class="cap on" aria-labelledby="t1">
+    <h1 id="t1">Shivam Deep</h1>
+    <p>I build full-stack and AI apps, and the hardware that talks to them.</p>
+    <p class="note">Looking for SDE and AI/ML internships.</p>
+    <p class="cue"><i aria-hidden="true"></i>Scroll to enter</p>
+  </section>
+  <section class="cap" aria-labelledby="t2">
+    <h2 id="t2">U-NAT</h2>
+    <p>AI workspace platform with 12 workspaces and a Flutter Android app.</p>
+    <p class="fact">If one model does not reply, another one answers.</p>
+    <div class="links"><a class="main" href="https://www.u-nat.me" target="_blank" rel="noopener">Live site</a></div>
+  </section>
+  <section class="cap" aria-labelledby="t3">
+    <h2 id="t3">UPSC Saathi</h2>
+    <p>Answers questions from study PDFs and cites its sources.</p>
+    <p class="fact">2,100+ backend tests pass.</p>
+    <p class="note">The books show a local test on 26 questions. Hybrid search is not enabled on the live site.</p>
+    <div class="links"><a class="main" href="https://upsc-saathi.netlify.app" target="_blank" rel="noopener">Live site</a></div>
+  </section>
+  <section class="cap" aria-labelledby="t4">
+    <h2 id="t4">NetraX</h2>
+    <p>Checks suspicious emails and links and gives an explainable 0-100 risk score.</p>
+    <p class="fact">F1 score 0.96 for emails and 0.95 for URLs on <span style="white-space:nowrap">held-out</span> data.</p>
+    <div class="links">
+      <a class="main" href="https://netra-x-chi.vercel.app" target="_blank" rel="noopener">Live site</a>
+      <a class="plain" href="https://github.com/shivam-24-deep/NetraX" target="_blank" rel="noopener">Code</a>
+    </div>
+  </section>
+  <section class="cap" aria-labelledby="t5">
+    <h2 id="t5">Mogha Security</h2>
+    <p>Two ESP32 boards turn motion into a camera photo and a phone alert.</p>
+    <p class="fact">190+ automated tests.</p>
+    <span class="private">Private code</span>
+  </section>
+  <section class="cap" aria-labelledby="t6">
+    <h2 id="t6">Smaller projects</h2>
+    <p>An image classifier, and short language model pilots on Qwen3-4B. U-NAT S1 is experimental and not live.</p>
+    <div class="links"><a class="plain" href="https://github.com/shivam-24-deep/cnn-image-classification" target="_blank" rel="noopener">CNN code</a></div>
+  </section>
+  <section class="cap" aria-labelledby="t7">
+    <h2 id="t7">Skills</h2>
+    <p>Pick a drawer, such as FastAPI, to find that skill in my projects.</p>
+    <p class="note">B.Tech CSE, Quantum University, 2024-2028</p>
+  </section>
+  <section class="cap" aria-labelledby="t8">
+    <h2 id="t8">Awards</h2>
+    <ul class="list">
+      <li><a href="https://certificate.givemycertificate.com/c/5d2687bf-50c1-4bc1-96e0-f63865ffe5c9" target="_blank" rel="noopener">2nd Place, DataForge Hackathon</a></li>
+      <li><a href="https://www.skills.google/public_profiles/16647a6e-17cf-4be5-bebd-a7c12fdb61fa" target="_blank" rel="noopener">Google Cloud Arcade Legend</a></li>
+      <li><a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=03F9AC8FBB40C99B81A605DA17FBA76813856499042A86AE1176FCB8E295D5AC" target="_blank" rel="noopener">OCI 2025 AI Foundations</a></li>
+      <li><a href="https://www.kaggle.com/certification/badges/shivam2324/105" target="_blank" rel="noopener">5-Day AI Agents Intensive</a></li>
+    </ul>
+  </section>
+  <section class="cap" aria-labelledby="t9">
+    <h2 id="t9">Write to me</h2>
+    <p>Hiring for an SDE or AI/ML internship?</p>
+    <p class="fact"><a href="mailto:shivammogha73@gmail.com">shivammogha73@gmail.com</a></p>
+    <div class="links">
+      <a class="main" href="mailto:shivammogha73@gmail.com">Email</a>
+      <a class="plain" href="https://www.linkedin.com/in/shivam-deep-2499102aa" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="plain" href="https://github.com/shivam-24-deep" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="note">For my resume, write to me by email.</p>
+  </section>
+</main>
+<nav id="dots" aria-label="Stops">
+  <a href="#t1" aria-current=true><span>The room</span></a>
+  <a href="#t2"><span>U-NAT</span></a>
+  <a href="#t3"><span>UPSC Saathi</span></a>
+  <a href="#t4"><span>NetraX</span></a>
+  <a href="#t5"><span>Mogha Security</span></a>
+  <a href="#t6"><span>Smaller projects</span></a>
+  <a href="#t7"><span>Skills</span></a>
+  <a href="#t8"><span>Awards</span></a>
+  <a href="#t9"><span>Contact</span></a>
+</nav>
+<dialog id="search" aria-labelledby="search-title">
+  <form>
+    <div class="row"><label id="search-title" for="q">Search my work</label><button id="close-search" type="button">Close</button></div>
+    <input id="q" type="search" autocomplete="off" placeholder="A technology or a topic">
+    <p class="try">Try <button type="button" data-try>FastAPI</button> <button type="button" data-try>security</button> <button type="button" data-try>Hindi</button> <button type="button" data-try>ESP32</button></p>
+  </form>
+  <p id="count" role="status"></p>
+  <ul id="results"></ul>
+</dialog>
+<div id="label" aria-hidden="true"></div>
+<div id="load" role="status"><i></i><span>Loading the 3D room</span></div>
+<div class="cut-black" aria-hidden="true"></div>
+<div id="track" aria-hidden="true"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
 </html>

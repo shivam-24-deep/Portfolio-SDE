@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shivam Deep | Projects, skills and contact</title>
+<meta name="description" content="Shivam Deep builds full-stack and AI apps, and the hardware that talks to them. B.Tech CSE student, looking for SDE and AI/ML internships.">
+<link rel="canonical" href="https://shivamdeep.netlify.app/simple.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shivamdeep.netlify.app/simple.html">
+<meta property="og:title" content="Shivam Deep | Projects, skills and contact">
+<meta property="og:description" content="Shivam Deep builds full-stack and AI apps, and the hardware that talks to them. B.Tech CSE student, looking for SDE and AI/ML internships.">
+<meta property="og:image" content="https://shivamdeep.netlify.app/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shivam Deep: a desk by a rainy window at night, with a lamp, a laptop and a monitor">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face { font-family: "Anek Latin"; src: url("/fonts/anek-latin.woff2") format("woff2"); font-weight: 400 800; font-stretch: 75% 125%; font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+html { color-scheme: dark; background: #070b12; scroll-behavior: smooth; }
+body { max-width: 62rem; margin: 0 auto; padding: 1.5rem clamp(20px, 5vw, 40px) 5rem; color: #f6efe2; font: 400 1.1875rem/1.55 "Anek Latin", system-ui, sans-serif; }
+a { color: #f7b32b; text-underline-offset: .25em; } a:hover { color: #ffd27a; }
+:focus-visible { outline: 3px solid #f7b32b; outline-offset: 4px; border-radius: 4px; }
+h1, h2, h3 { font-stretch: 88%; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+h1 { margin-top: 3rem; font-size: clamp(3rem, 11vw, 5.4rem); } h2 { margin-top: 5rem; font-size: 2.6rem; } h3 { font-size: 1.9rem; }
+p { max-width: 42rem; margin-top: .7rem; } .soft { color: #c9d0da; }
+nav ul, .links { display: flex; flex-wrap: wrap; gap: .2rem 1.6rem; margin-top: .9rem; padding: 0; list-style: none; } nav a, .links a { display: inline-block; padding: .5rem 0; }
+article { display: grid; grid-template-columns: 5fr 6fr; gap: 1.2rem 3rem; align-items: start; margin-top: 3rem; } article.text { display: block; }
+img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 0 1px rgb(246 239 226 / .16); }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: .5rem 2rem; margin-top: 1.2rem; } dt { color: #f7b32b; font-weight: 600; } dd { margin: 0; }
+main > ul { margin-top: 1.2rem; padding-left: 1.2rem; } main > ul li { padding: .3rem 0; }
+@media (max-width: 760px) { article { grid-template-columns: 1fr; } dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: .8rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a href="/">Back to the 3D room</a>
+<main>
+  <h1>Shivam Deep</h1>
+  <p>I build full-stack and AI apps, and the hardware that talks to them.</p>
+  <p class="soft">B.Tech CSE, 2024-2028. Looking for SDE and AI/ML internships.</p>
+  <nav aria-label="On this page"><ul><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#awards">Awards</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+  <h2 id="projects">Projects</h2>
+  <article>
+    <div><h3>U-NAT</h3><p>AI workspace platform with 12 workspaces and a Flutter Android app.</p><p>Automatic model fallback, a tool-using agent, and document Q&amp;A with citations.</p>
+    <p class="soft">Next.js, FastAPI, Firestore, Gemini, OpenRouter</p><div class="links"><a href="https://www.u-nat.me">Live site</a></div></div>
+    <img src="/images/u-nat.webp" width="1800" height="1025" loading="lazy" alt="U-NAT home page with its list of 12 workspaces">
+  </article>
+  <article>
+    <div><h3>UPSC Saathi</h3><p>Answers questions from study PDFs and cites its sources. It checks answers for invented citations.</p>
+    <p>In a local test on 26 English, Hindi and Hinglish questions, hybrid search put a relevant passage in the top 5 for 24. BM25 alone did it for 19. Hybrid search is not enabled on the live site.</p><p>2,100+ backend tests pass.</p>
+    <p class="soft">FastAPI, React, TypeScript, ONNX Runtime, Gemini, Firebase, Docker</p><div class="links"><a href="https://upsc-saathi.netlify.app">Live site</a></div></div>
+    <img src="/images/upsc-saathi.webp" width="1800" height="1125" loading="lazy" alt="UPSC Saathi home page: an answer about Article 21 with its source file and page number">
+  </article>
+  <article>
+    <div><h3>NetraX</h3><p>Checks suspicious emails and links and gives an explainable 0-100 risk score and a PDF report.</p><p>F1 score 0.96 for emails and 0.95 for URLs on held-out data. 260+ automated tests.</p>
+    <p class="soft">React, TypeScript, Node.js, FastAPI, scikit-learn, Supabase, Docker</p><div class="links"><a href="https://netra-x-chi.vercel.app">Live site</a><a href="https://github.com/shivam-24-deep/NetraX">Code</a></div></div>
+    <img src="/images/netrax-case-detail.webp" width="1440" height="900" loading="lazy" alt="A NetraX case: risk score 100, with the evidence listed">
+  </article>
+  <article class="text"><h3>Mogha Security</h3><p>Two ESP32 boards turn motion into a camera photo and a phone alert. YOLO finds people and animals in the photo. 190+ automated tests.</p><p class="soft">Arduino C++, FreeRTOS, FastAPI, YOLO, React, Kotlin</p><p>Private code</p></article>
+  <article class="text"><h3>U-NAT S1</h3><p>Experimental, not live. Short QLoRA pilots on Qwen3-4B with a 500-example English, Hindi and Hinglish dataset. The first pilot lowered validation loss from 4.45 to 3.80.</p></article>
+  <article class="text"><h3>CNN Image Classification</h3><p>A convolutional neural network with 79% test accuracy on CIFAR-10.</p><div class="links"><a href="https://github.com/shivam-24-deep/cnn-image-classification">Code</a></div></article>
+  <h2 id="skills">Skills</h2>
+  <dl><dt>Languages</dt><dd>Python, JavaScript, TypeScript, C++, SQL</dd><dt>Web and APIs</dt><dd>React, Next.js, Node.js, FastAPI, REST APIs</dd><dt>AI and ML</dt><dd>scikit-learn, TensorFlow/Keras, RAG, QLoRA</dd><dt>Data and tools</dt><dd>PostgreSQL, Firestore, Docker, Git, GitHub Actions, Google Cloud</dd><dt>Core CS</dt><dd>DSA, OOP, DBMS</dd><dt>Education</dt><dd>B.Tech CSE, Quantum University, 2024-2028</dd></dl>
+  <h2 id="awards">Awards and certificates</h2>
+  <ul>
+    <li><a href="https://certificate.givemycertificate.com/c/5d2687bf-50c1-4bc1-96e0-f63865ffe5c9">2nd Place, DataForge Hackathon</a>, E-Summit 2026, IIT Roorkee</li>
+    <li>Campus Ambassador, E-Summit 2026</li>
+    <li>Smart India Hackathon: built AgriGenius AI, cleared the college-level round</li>
+    <li><a href="https://www.skills.google/public_profiles/16647a6e-17cf-4be5-bebd-a7c12fdb61fa">Google Cloud Arcade Legend</a>, 400+ labs, 50+ skill badges</li>
+    <li><a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=03F9AC8FBB40C99B81A605DA17FBA76813856499042A86AE1176FCB8E295D5AC">OCI 2025 AI Foundations Associate</a>, Oracle</li>
+    <li><a href="https://www.kaggle.com/certification/badges/shivam2324/105">5-Day AI Agents Intensive</a>, Google</li>
+  </ul>
+  <h2 id="contact">Contact</h2>
+  <p>Hiring for an SDE or AI/ML internship? Write to me.</p>
+  <div class="links"><a href="mailto:shivammogha73@gmail.com">shivammogha73@gmail.com</a><a href="https://www.linkedin.com/in/shivam-deep-2499102aa">LinkedIn</a><a href="https://github.com/shivam-24-deep">GitHub</a></div>
+  <p class="soft">For my resume, write to me by email.</p>
+</main>
+</body>
+</html>
