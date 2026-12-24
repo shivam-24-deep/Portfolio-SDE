@@ -30,10 +30,9 @@ const clock = (g) => { for (let i = 1; i < CLOCK.length; i++) { const [a, x] = C
 const stepOf = (p) => { for (let i = 1; i < CLOCK.length; i++) { const [a, x] = CLOCK[i - 1], [b, y] = CLOCK[i]; if (p <= y) return a + ((p - x) / (y - x)) * (b - a); } return END; };
 const state = { p: 0 };
 
-start().catch((e) => { console.error(e); body.classList.add("no3d"); });
+start().catch((e) => { console.error(e); body.classList.remove("loading"); body.classList.add("no3d"); });
 
 async function start() {
-performance.mark("start");
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: lite, powerPreference: "high-performance", stencil: false });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = lite ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
@@ -41,7 +40,7 @@ performance.mark("start");
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.28;
   renderer.info.autoReset = false;
-  body.classList.add("loading");
+
   manager.onProgress = (url, done, total) => { $("#load i").style.scale = `${done / Math.max(total, 36)} 1`; };
   await document.fonts.load('600 40px "Anek Latin"').catch(() => {});
 
@@ -65,13 +64,11 @@ performance.mark("start");
       }`,
   });
 
-  const loaded = new Promise((done) => { manager.onLoad = () => { performance.mark("onLoad"); done(); }; });
+  const loaded = new Promise((done) => { manager.onLoad = done; });
   const made = await buildRoom({ lite, portal });
-performance.mark("room");
   const { room, tick, lights, parts } = made;
   scene.add(room);
   const space = await buildSpace({ lite });
-performance.mark("space");
   const alert = buildAlert({ parts, room, lights });
   const openSearch = setupSearch((i) => go(i));
   const stations = buildStations({ parts, room, openSearch });
@@ -84,14 +81,12 @@ performance.mark("space");
   const pmrem = new THREE.PMREMGenerator(renderer);
   // Wait for the textures too, so nothing changes look after the still is replaced (but never for long)
   await Promise.race([loaded, new Promise((r) => setTimeout(r, 4000))]);
-performance.mark("textures");
   renderer.shadowMap.needsUpdate = true;
   cube.update(renderer, scene);
   scene.environment = pmrem.fromCubemap(probe.texture).texture;
   scene.environmentIntensity = 0.9;
   space.setEnvironment(pmrem);
   pmrem.dispose(); probe.dispose();
-performance.mark("env");
   const mirror = lite ? null : mirrorFloor(parts.floorMat, 0, 0.5);
 
   /* ---------- Post ---------- */
@@ -361,14 +356,11 @@ performance.mark("env");
   if (reduced.matches) time = 40;
   // Compile everything before the first visible frame, so the scroll never stutters on a new material
   aim(0); space.update(0.5, time, 0.016, spaceCam);
-performance.mark("compile0");
   await Promise.all([renderer.compileAsync(scene, camera), renderer.compileAsync(space.scene, spaceCam)]);
-performance.mark("compiled");
   // Draw one frame of every part of the journey, so all textures and materials are on the graphics card before it starts
   for (const g of [11, 17, 27, 32, 38, 47, 53.6, 59, 64, 70, 74, 77, 84, 88, 95, 109, 121, 0]) { state.p = g / END; draw(0.016); }
   last = performance.now();
   body.classList.replace("loading", "ready");
-performance.mark("ready");
   renderer.setAnimationLoop(loop);
   if (import.meta.env.DEV) window.__lab = { mirror, bloom, composer, state, renderer, scene, camera, spaceCam, space, parts, lights, THREE, view, room, alert, get dpr() { return dpr; }, hold: false, END, jump(g) { this.hold = true; state.p = g / END; captions(state.p); } };
 }
