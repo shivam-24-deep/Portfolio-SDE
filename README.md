@@ -38,6 +38,7 @@ A text change can be needed in three places: `index.html`, `simple.html` and `sr
 
 - With "reduce motion" on, the camera cuts between stops and does not move.
 - Without WebGL or JavaScript, the text of every stop shows as a normal page.
+- A still of the room (`public/images/room*.webp`) shows until the 3D is ready. Take new stills if the first view changes.
 - Rendering pauses when the tab is hidden, and the resolution drops when frames take too long.
 
 3D models and textures are CC0 from Poly Haven. The full list is in [CREDITS.md](CREDITS.md).

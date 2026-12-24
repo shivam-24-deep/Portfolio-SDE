@@ -64,6 +64,7 @@ async function start() {
       }`,
   });
 
+  const loaded = new Promise((done) => { manager.onLoad = done; });
   const made = await buildRoom({ lite, portal });
   const { room, tick, lights, parts } = made;
   scene.add(room);
@@ -78,6 +79,8 @@ async function start() {
   const cube = new THREE.CubeCamera(0.05, 30, probe);
   cube.position.set(-0.1, 1.35, -0.4);
   const pmrem = new THREE.PMREMGenerator(renderer);
+  // Wait for the textures too, so nothing changes look after the still is replaced (but never for long)
+  await Promise.race([loaded, new Promise((r) => setTimeout(r, 4000))]);
   renderer.shadowMap.needsUpdate = true;
   cube.update(renderer, scene);
   scene.environment = pmrem.fromCubemap(probe.texture).texture;

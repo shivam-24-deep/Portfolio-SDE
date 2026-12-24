@@ -19,6 +19,30 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- A still of the room shows at once; the models load next to the code, not after it -->
+<link rel="preload" href="/images/room.webp" as="image" fetchpriority="high" media="(min-aspect-ratio: 4/5)">
+<link rel="preload" href="/images/room-tall.webp" as="image" fetchpriority="high" media="not all and (min-aspect-ratio: 4/5)">
+<link rel="preload" href="/models/Camera_01.glb" as="fetch" crossorigin>
+<link rel="preload" href="/models/alarm_clock_01.glb" as="fetch" crossorigin>
+<link rel="preload" href="/models/book_encyclopedia_set_01.glb" as="fetch" crossorigin>
+<link rel="preload" href="/models/desk_lamp_arm_01.glb" as="fetch" crossorigin>
+<link rel="preload" href="/models/hanging_picture_frame_01.glb" as="fetch" crossorigin>
+<link rel="preload" href="/models/mid_century_lounge_chair.glb" as="fetch" crossorigin>
+<link rel="preload" href="/models/potted_plant_02.glb" as="fetch" crossorigin>
+<link rel="preload" href="/models/potted_plant_04.glb" as="fetch" crossorigin>
+<link rel="preload" href="/models/steel_frame_shelves_03.glb" as="fetch" crossorigin>
+<link rel="preload" href="/textures/floor_diff.webp" as="image" crossorigin fetchpriority="low">
+<link rel="preload" href="/textures/floor_nor.webp" as="image" crossorigin fetchpriority="low">
+<link rel="preload" href="/textures/floor_rough.webp" as="image" crossorigin fetchpriority="low">
+<link rel="preload" href="/textures/wall_diff.webp" as="image" crossorigin fetchpriority="low">
+<link rel="preload" href="/textures/wall_nor.webp" as="image" crossorigin fetchpriority="low">
+<link rel="preload" href="/textures/wall_rough.webp" as="image" crossorigin fetchpriority="low">
+<link rel="preload" href="/textures/walnut_diff.webp" as="image" crossorigin fetchpriority="low">
+<link rel="preload" href="/textures/walnut_nor.webp" as="image" crossorigin fetchpriority="low">
+<link rel="preload" href="/textures/walnut_rough.webp" as="image" crossorigin fetchpriority="low">
+<link rel="preload" href="/textures/wool_diff.webp" as="image" crossorigin fetchpriority="low">
+<link rel="preload" href="/textures/wool_nor.webp" as="image" crossorigin fetchpriority="low">
+<link rel="preload" href="/textures/wool_rough.webp" as="image" crossorigin fetchpriority="low">
 <style>
 @font-face { font-family: "Anek Latin"; src: url("/fonts/anek-latin.woff2") format("woff2"); font-weight: 400 800; font-stretch: 75% 125%; font-display: swap; }
 :root { --night: #070b12; --ink: #f6efe2; --soft: #c9d0da; --gold: #f7b32b; color-scheme: dark; }
@@ -28,8 +52,11 @@ body { background: var(--night); color: var(--ink); font: 400 1.125rem/1.5 "Anek
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
 #track { height: 2600vh; }
-#lab { position: fixed; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.4s ease; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+#lab { position: fixed; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .9s ease; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .ready #lab { opacity: 1; }
+#still { position: fixed; inset: 0; background: url("/images/room.webp") center / auto 100% no-repeat; }
+@media not all and (min-aspect-ratio: 4/5) { #still { background-image: url("/images/room-tall.webp"); } }
+.ready #still { visibility: hidden; transition: visibility 0s 1s; }
 .shade { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(120% 95% at 50% 46%, transparent 58%, rgb(3 5 9 / .62) 100%); }
 .cut-black { position: fixed; inset: 0; background: #04060a; opacity: 0; pointer-events: none; transition: opacity .24s linear; }
 .cut .cut-black { opacity: 1; }
@@ -90,7 +117,7 @@ header > * { pointer-events: auto; }
 #load span { position: absolute; right: clamp(16px, 3vw, 40px); bottom: 14px; font-weight: 600; font-size: 1rem; color: var(--soft); }
 
 /* No WebGL: the captions become an ordinary page */
-.no3d #track, .no3d #lab, .no3d #dots, .no3d #sound, .no3d #open-search, .no3d .tool, .no3d #load, .no3d .cue, .no3d .shade { display: none; }
+.no3d #track, .no3d #lab, .no3d #still, .no3d #dots, .no3d #sound, .no3d #open-search, .no3d .tool, .no3d #load, .no3d .cue, .no3d .shade { display: none; }
 .no3d .cap { position: relative; inset: auto; left: auto; bottom: auto; opacity: 1; translate: 0 0; padding: 7rem clamp(20px, 5vw, 76px) 2rem; max-width: 44rem; }
 .no3d .cap::before { display: none; } .no3d .cap > * { pointer-events: auto; }
 
@@ -106,7 +133,7 @@ header > * { pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) { #lab, .cap, #dots a::before { transition: none; } .cue i::after { animation: none; } }
 </style>
 <noscript><style>
-#track, #lab, #dots, #sound, #open-search, .tool, #load, .cue, .shade { display: none; }
+#track, #lab, #still, #dots, #sound, #open-search, .tool, #load, .cue, .shade { display: none; }
 .cap { position: relative; inset: auto; left: auto; bottom: auto; opacity: 1; translate: 0 0; padding: 7rem clamp(20px, 5vw, 76px) 2rem; max-width: 44rem; }
 .cap::before { display: none; } .cap > * { pointer-events: auto; }
 </style></noscript>
@@ -121,6 +148,7 @@ header > * { pointer-events: auto; }
     <button class="tool" id="sound" type="button" aria-pressed="false" aria-label="Rain sound"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="wave" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.700 7.700 0 0 1 0 11"/><path class="cross" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
   </div>
 </header>
+<div id="still" aria-hidden="true"></div>
 <canvas id="lab" aria-hidden="true"></canvas>
 <div class="shade"></div>
 <main>
